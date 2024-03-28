@@ -16,8 +16,9 @@ frameId = model.getFrameId("name")
 ```framesForwardKinematics()``` will call ```forwardKinematics()``` first.
 
 ## Jacobian
-ref_frame: WORLD / LOCAL / LOCAL_WORLD_ALIGNED, [Doc](https://docs.ros.org/en/kinetic/api/pinocchio/html/group__pinocchio__multibody.html#gab91d26fac715585408fa359aaf30f82f)
-
+ref_frame: WORLD / LOCAL / LOCAL_WORLD_ALIGNED, [Doc](https://docs.ros.org/en/kinetic/api/pinocchio/html/group__pinocchio__multibody.html#gab91d26fac715585408fa359aaf30f82f).
 According to the issues in Pinocchio Repo, it seems that LOCAL refers to the Body Jacobian and LOCAL_WORLD_ALIGNED refers to the Space Jacobian. The definition of Body/Space Jacobian can be found in the book *Modern Robotics ...*. The Space Jacobian is what we usually use.
+
+computeJointJacobians(): This function computes also the forwardKinematics of the model.
 
 
