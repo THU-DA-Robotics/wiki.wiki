@@ -8,6 +8,12 @@ Frame name to frame Id:
 frameId = model.getFrameId("name")
 ```
 
+Joint lower/upper bound:
+```
+model.lowerPositionLimit
+model.upperPositionLimit
+```
+
 ## Data
 * data.oMi[joint_id].translation: translation vector.
 * data.oMi[joint_id].rotation: rotation matrix.
