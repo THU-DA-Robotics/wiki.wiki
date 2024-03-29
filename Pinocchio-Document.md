@@ -14,6 +14,14 @@ model.lowerPositionLimit
 model.upperPositionLimit
 ```
 
+Add a frame on runtime [doc](https://gepettoweb.laas.fr/doc/stack-of-tasks/pinocchio/master/doxygen-html/structpinocchio_1_1ModelTpl.html#af6fe9ef6504df5a34eb85918a9fb5544):
+```
+model.addFrame(pin.Frame())
+data = model.createData() # need to recreate the Data, otherwise the new frame will not appear in data.oMf.
+```
+
+
+
 ## Data
 * data.oMi[joint_id].translation: translation vector.
 * data.oMi[joint_id].rotation: rotation matrix.
