@@ -35,4 +35,7 @@ According to the issues in Pinocchio Repo, it seems that LOCAL refers to the Bod
 
 computeJointJacobians(): This function computes also the forwardKinematics of the model.
 
+### Compute Jacobian of an arbitary point
+The current solution is to add a new frame, then call the API to calculate the Jacobian of this frame. [Ref](https://github.com/stack-of-tasks/pinocchio/issues/1515)
+
 
