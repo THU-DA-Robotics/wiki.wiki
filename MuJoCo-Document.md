@@ -1,5 +1,9 @@
 # MuJoCo
 
+## Physics
+### Change the position of a site
+Set ```model.site_pos``` instead of ```mjData.site_xpos```. ```mjData``` is all about non persistent stuff and gets overwritten at every ```mj_step```. [Ref](https://github.com/google-deepmind/mujoco/issues/709)
+
 ## Viewer
 
 ### Adjust the view angle of the viewer's camera
