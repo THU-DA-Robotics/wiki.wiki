@@ -1,5 +1,9 @@
 # Pinocchio
 
+This page contains 
+* things not well described in the official document.
+* issues/problems we met (and solutions).
+
 [Cheat Sheet](https://github.com/stack-of-tasks/pinocchio/blob/master/doc/pinocchio_cheat_sheet.pdf)
 
 ## Model
