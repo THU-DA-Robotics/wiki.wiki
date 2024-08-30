@@ -13,7 +13,7 @@ This page contains
 
 * It seems that Isaac Gym does not support revolute joints with ranges larger than [-2pi, 2pi]. If the joint angle is > 2pi (< -2pi), the robot will oscillate. (Reported by Mingrui Yu)
 
-* Isaac Gym seems to conflict with Pinocchio. It will report an error when importing both Pinocchio and Isaac Gym. A solution is to comment the `carb_init()` in `isaacgym/python/isaacgym/gymapi.py`. (Reported by Mingrui Yu)
+* Isaac Gym seems to be in conflict with Pinocchio. It will report an error when importing both Pinocchio and Isaac Gym. A solution is to comment the `carb_init()` in `isaacgym/python/isaacgym/gymapi.py`. (Reported by Mingrui Yu)
 
 * It seems that Isaac Gym cannot do convex decomposition for object meshes loaded from mjcf files. It will always use a convex hell to represent the object mesh. A solution is to use URDF instead. (Reported by Mingrui Yu)
 
