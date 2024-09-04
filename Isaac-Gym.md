@@ -19,3 +19,5 @@ This page contains
 
 * Sometimes it cannot detect small contact forces. (Reported by Mingrui Yu)
 
+* When the base of the robot overlaps with the environment, the robot will be affected (small movements), even when the base is virtual (i.e. no collision geometry). (Reported by Mingrui Yu)
+
