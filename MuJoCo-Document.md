@@ -9,6 +9,7 @@ This page contains
 ### 3d Transforms
 * ```mjcf``` and ```urdf``` use different default values for ```joint/axis```. ```mjcf``` uses ```[0, 0, 1]``` while ```urdf``` uses ```[1, 0, 0]```.
 * quaternions are in ```w, x, y, z``` order.
+* (Understanding xml kinematics) Take ```body``` as an example. If ```body/pos``` and ```body/quat``` form 4x4 transformation ```T1```, and the (composite) joint form 4x4 transformation ```T2```. Then the 4x4 transformation from child body to parent body is ```T1*T2```.
 
 ## Physics
 ### Change the position of a site
@@ -39,4 +40,16 @@ Changing the setting in the xml file seems not work.
 
 ### Inconveniences (Limitations)
 
-* Mujoco is not well suited for visualization (much worse than RViz). You can only use built-in types for visualization (i.e., contact points/forces, joints, frames and so on) and specify the hyper-parameters like sizes in the xml. You can not visualize anything not included in the xml (which you can visualize from topics in ROS ar run-time).
+* Mujoco is not well suited for visualization (much worse than RViz). You can only use built-in types for visualization (i.e., contact points/forces, joints, frames and so on) and specify the hyper-parameters like sizes in the xml. You can not visualize anything not included in the xml (which you can visualize from topics in ROS ar run-time). (Reported by Yongpeng Jiang)
+
+## Related Libraries
+
+### ROS Interfaces
+
+* There is no official ROS interface, but many folk versions exist. Among them, I recommend [mujoco_ros_pkgs](https://github.com/ubi-agni/mujoco_ros_pkgs.git). You can try others such as [shadow-robot version](https://github.com/shadow-robot/mujoco_ros_pkgs). I strongly recommend to hand craft your own for special purposes (i.e., ROS2), since many third party interfaces are still under construction, or not well documented.
+
+### Pytorch Kinematics
+
+* You might use Pytorch Kinematics to parse xml
+* Not all XML tags are supported. For example, ```mujocoinclude```, ```default``` will be omitted or throw exceptions. (Reported by Yongpeng Jiang)
+* Only ```body/quat``` is supported for specifying orientation. ```body/euler```, ```body/axisangle``` will be omitted and result in Identity rotmat. (Reported by Yongpeng Jiang)
