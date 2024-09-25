@@ -27,11 +27,15 @@ Changing the setting in the xml file seems not work.
 
 ## Other Issues
 
-### Confusing APIs
+### Confusing APIs / Confusing Docs
 
 * API ```mj_applyFT``` applies spatial force/torque to a specific body, and is the combination of multiplying force/torque by ```mj_jac``` and setting ```mjData.qfrc_applied``` with the results. Among the parameters, force[3], torque[3], point[3] are all in global corrdinates (NOTE: not relative to the link frame, although point is assumed to be fixed on that link). Do not call mj_applyFT multiple times without clearing mjData.qfrc_applied, since the applied force/torque would accumulate. (Reported by Yongpeng Jiang)
 
+* The tag ```body/euler``` follows ```XYZ``` intrinsic euler actually. (Reported by Yongpeng Jiang)
+
 ### Common Bugs
+
+* You may encounter stack overflow when simulating too many bodies simultaneously. You can adjust the size of memory allocation to address this issue. Read more about ```size/njmax``` and ```size/nstack``` in the ```XML Reference```. (Reported by Yongpeng Jiang)
 
 ### Inconveniences (Limitations)
 
