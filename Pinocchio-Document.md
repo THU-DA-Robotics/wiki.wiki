@@ -6,6 +6,9 @@ This page contains
 
 [Cheat Sheet](https://github.com/stack-of-tasks/pinocchio/blob/master/doc/pinocchio_cheat_sheet.pdf)
 
+## Installation
+* It seems that the python interface of Pinocchio cannot be properly installed via conda in python=3.8.10. Python=3.9 is OK.
+
 ## Model
 Frame name to frame Id:
 ```
