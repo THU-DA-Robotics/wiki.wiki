@@ -21,8 +21,7 @@ Set ```model.site_pos``` instead of ```mjData.site_xpos```. ```mjData``` is all 
 ```
 # in python script
 viewer = mujoco.viewer.launch_passive(model, data)
-viewer.cam.distance =
-viewer.cam.azimuth / distance / elevation / ...
+viewer.cam.azimuth / distance / elevation / ... = ...
 ```
 Changing the setting in the xml file seems not work.
 
