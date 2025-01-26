@@ -25,6 +25,34 @@ viewer.cam.azimuth / distance / elevation / ... = ...
 ```
 Changing the setting in the xml file seems not work.
 
+## Image Rendering
+In the xml file:
+```xml
+<visual>
+    <global offwidth="xxx" offheight="xxx"/>
+</visual>
+```
+
+In python script:
+```python
+renderer = mujoco.Renderer(model, <height>, <width>)
+
+# for each frame
+renderer.update_scene(data, camera=<camera_name>)
+# --- rgb image -
+rgb_image = renderer.render()
+# --- depth image ---
+renderer.enable_depth_rendering()
+depth_image = renderer.render()
+renderer.disable_depth_rendering()
+# --- segmentation image ---
+renderer.enable_segmentation_rendering()
+seg_image = renderer.render()
+renderer.disable_segmentation_rendering()
+```
+The camera intrinsic parameters can be calculated from the camera's fovy and image size.
+The camera extrinsic parameters can be calculated from the camera's position and quaternion. (**Note**: the image frame in Mujoco uses the definition of OpenGL, which is x-right, y-up, and z-out-of-image-plane.)
+
 ## Other Issues
 
 ### Confusing APIs / Confusing Docs
