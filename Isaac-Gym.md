@@ -5,8 +5,14 @@ This page contains
 ## Meshes
 * Isaac Gym does not support cylinder meshes. Use capsules instead.
 
+## Actors
+* `self.gym.create_actor(env_ptr, asset, pose, name, group, filter, segmentationId)` , where **filter** is defined as *bitwise filter for elements in the same collisionGroup to mask off collision*. 
+  * Official explaination: *it is a bit mask that lets you filter out collision between bodies. Two bodies will not collide if their collision filters have a common bit set. This value can be used to filter out self-collisons in multi-body actors or prevent certain kinds of objects in a scene from interacting physically.*
+  * -1: using properties defined in robot asset file. It seems to only support self-collision defined in MJCF (i.e., URDF is not supported).
+  * Otherwise: if the bitwist AND of two actors' filter is nonzero (i.e., filterA & filterB != 0), then ignore the collision between these two actors. Note that this is set to all bodies in the same actor simulatenously. Consequently, if it is set to 1, the self-collision in this actor will be disabled. (Reported by Mingrui Yu)
+
 ## Simulation
-* `set_actor_root_state_tensor_indexed()` should only be called once in each step. If it is called multiple times, the simulation will only use the last call.
+* `set_actor_root_state_tensor_indexed()` should only be called once in each step. If it is called multiple times, the simulation will only use the last call. 
 
 
 ## Other Issues
