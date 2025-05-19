@@ -2,6 +2,19 @@ This page contains
 * things not well described in the official document.
 * issues/problems we met (and solutions).
 
+## Installation
+Download: https://developer.nvidia.com/isaac-gym
+
+### Trouble shooting:
+* `[Error] [carb] [Plugin: libcarb.gym.plugin.so] Could not load the dynamic library from xxx/libcarb.gym.plugin.so. Error: libmem_filesys.so: cannot open shared object file: No such file or directory`. This may happen when copying isaacgym folder from one machine to another machine. It is recommended to re-download and install. (Reported by Mingrui Yu)
+
+* `No libpython3.8.so.1.0`. Run `export  LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH` in each terminal before running programs involving isaacgym. (Reported by Mingrui Yu)
+
+* Change `np.float` in `isaacgym/python/isaacgym/torch_utils.py` to `float`. (Reported by Mingrui Yu)
+
+* Conflict with pinocchio. Comment the `carb_init()` in `isaacgym/python/isaacgym/gymapi.py`. It seems to be in conflict with Pinocchio. (Reported by Mingrui Yu)
+
+
 ## Meshes
 * Isaac Gym does not support cylinder meshes. Use capsules instead.
 
