@@ -18,6 +18,9 @@ Download: https://developer.nvidia.com/isaac-gym
 ## Meshes
 * Isaac Gym does not support cylinder meshes. Use capsules instead.
 
+## General
+The quaternion from `self.gym.acquire_actor_root_state_tensor()` is in `(x, y, z, w)` order.
+
 ## Actors
 * `self.gym.create_actor(env_ptr, asset, pose, name, group, filter, segmentationId)` , where **filter** is defined as *bitwise filter for elements in the same collisionGroup to mask off collision*. 
   * Official explaination: *it is a bit mask that lets you filter out collision between bodies. Two bodies will not collide if their collision filters have a common bit set. This value can be used to filter out self-collisons in multi-body actors or prevent certain kinds of objects in a scene from interacting physically.*
