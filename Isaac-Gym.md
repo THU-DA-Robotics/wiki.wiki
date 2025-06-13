@@ -16,12 +16,13 @@ Download: https://developer.nvidia.com/isaac-gym
 
 ## Asset
 
-* Isaac Gym cannot properly imports `<default>` attributes from nested mjcf (xml) files. Consequently, it is recommended to convert the nested mjcf files to a single self-contained mjcf file ahead. Moreover, Isaac Gym does not support actuators of `<general>`. Consequently, you may need to replace the auto-generated actuators with the original actuators (note that the `<general>` defined in `<default>` should also be replaced).
+* It is recommended to use MJCF (xml) for the robot rather than URDF, since properties of actuators and self-collisions can be manually defined in MJCF.
+* Isaac Gym cannot properly import `<default>` attributes from nested MJCF (xml) files. Consequently, it is recommended to convert the nested MJCF files to a single self-contained mjcf file ahead. Moreover, Isaac Gym does not support actuators of `<general>`. Consequently, you may need to replace the auto-generated actuators with the original actuators (note that the `<general>` defined in `<default>` should also be replaced). (Reported by Mingrui Yu)
 * Isaac Gym does not support cylinder meshes. Use capsules instead.
 * It seems that Isaac Gym does not support revolute joints with ranges larger than [-2pi, 2pi]. If the joint angle is > 2pi (< -2pi), the robot will oscillate. (Reported by Mingrui Yu)
 * It seems that Isaac Gym cannot do convex decomposition for object meshes loaded from mjcf files. It will always use a convex hell to represent the object mesh. A solution is to use URDF instead. (Reported by Mingrui Yu)
 * When the base of the robot overlaps with the environment, the robot will be affected (small movements), even when the base is virtual (i.e. no collision geometry). As a result, it is recommended to make sure the robot base does not overlap with other bodies. (Reported by Mingrui Yu)
-* It is recommended to have the same number of rigid bodies in each env.
+* It is recommended to have the same number of rigid bodies in each env. If objects in different envs have different numbers of rigid bodies, it is recommended to pad them with dummy bodies (links) in URDF.
 
 ## General
 The quaternion from `self.gym.acquire_actor_root_state_tensor()` is in `(x, y, z, w)` order.
