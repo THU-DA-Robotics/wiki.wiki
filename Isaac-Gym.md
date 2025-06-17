@@ -17,6 +17,7 @@ Download: https://developer.nvidia.com/isaac-gym
 ## Asset
 
 * It is recommended to use MJCF (xml) for the robot rather than URDF, since properties of actuators and self-collisions can be manually defined in MJCF.
+* Isaac Gym does not support `<contact> <exclude>` in MJCF. A work-around is to set all collision geom to `contype="1" conaffinity="0"` and specify enabled contact pair by `<contact> <pair>`.
 * Isaac Gym cannot properly import `<default>` attributes from nested MJCF (xml) files. Consequently, it is recommended to convert the nested MJCF files to a single self-contained mjcf file ahead. Moreover, Isaac Gym does not support actuators of `<general>`. Consequently, you may need to replace the auto-generated actuators with the original actuators (note that the `<general>` defined in `<default>` should also be replaced). (Reported by Mingrui Yu)
 * Isaac Gym does not support cylinder meshes. Use capsules instead.
 * It seems that Isaac Gym does not support revolute joints with ranges larger than [-2pi, 2pi]. If the joint angle is > 2pi (< -2pi), the robot will oscillate. (Reported by Mingrui Yu)
