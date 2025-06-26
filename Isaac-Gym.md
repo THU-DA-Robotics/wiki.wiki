@@ -35,12 +35,25 @@ The quaternion from `self.gym.acquire_actor_root_state_tensor()` is in `(x, y, z
   * Otherwise: if the bitwist AND of two actors' filter is nonzero (i.e., filterA & filterB != 0), then ignore the collision between these two actors. Note that this is set to all bodies in the same actor simulatenously. Consequently, if it is set to 1, the self-collision in this actor will be disabled. (Reported by Mingrui Yu)
 
 ## Simulation
-* `set_actor_root_state_tensor_indexed()` should only be called once in each step. If it is called multiple times, the simulation will only use the last call. 
 
+* **sim.substeps**: when `sim.substeps=2`, implausible contact forces may appear between bodies that are close but not visibly in contact. The cause is unclear. Using `sim.substeps=1` generally avoids this issue and produces reasonable results, regardless of the `dt` value.
+
+
+## Set states / targets
+
+### APIs:
+* `set_actor_root_state_tensor_indexed()`
+* `set_dof_position_target_tensor_indexed()`
+* `set_dof_state_tensor_indexed()`
+
+### Tips:
+* **Once per sim step**: These APIs should only be called once in each low-level simulation step. If it is called multiple times, the simulation will only use the last call. 
+* **Buffer size**: Make sure the last argument of each API is the size of the actor indices buffer (i.e., the third argument).
+
+### Issues:
+* **State reset**: Using `set_dof_state_tensor_indexed()` frequently in every step may cause unstable simulation (e.g., small object vibration), even when the reset actor is in another collision group. It is better to only use this API in `reset()`. (Reported by Mingrui)
 
 ## Other Issues
-
-
 
 * Isaac Gym seems to be in conflict with Pinocchio. It will report an error when importing both Pinocchio and Isaac Gym. A solution is to comment the `carb_init()` in `isaacgym/python/isaacgym/gymapi.py`. (Reported by Mingrui Yu)
 
