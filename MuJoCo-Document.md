@@ -63,7 +63,7 @@ The camera extrinsic parameters can be calculated from the camera's position and
 
 ### Common Bugs
 
-* You may encounter stack overflow when simulating too many bodies simultaneously. You can adjust the size of memory allocation to address this issue. Read more about `size/memory` [here](https://mujoco.readthedocs.io/en/stable/XMLreference.html#size). (Reported by Yongpeng Jiang & Chen Chen)
+* You may encounter stack overflow when simulating too many bodies simultaneously. You can adjust the size of memory allocation to address this issue. Read more about `size/memory` [here](https://mujoco.readthedocs.io/en/stable/XMLreference.html#size). Preallocate a sufficient memory then inspect the actual memory usage at run time. 64M should be enough in most usecase. (Reported by Yongpeng Jiang & Chen Chen)
 
 ### Inconveniences (Limitations)
 
