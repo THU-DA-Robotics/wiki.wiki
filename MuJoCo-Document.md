@@ -63,11 +63,11 @@ The camera extrinsic parameters can be calculated from the camera's position and
 
 ### Common Bugs
 
-* You may encounter stack overflow when simulating too many bodies simultaneously. You can adjust the size of memory allocation to address this issue. Read more about ```size/njmax``` and ```size/nstack``` in the ```XML Reference```. (Reported by Yongpeng Jiang)
+* You may encounter stack overflow when simulating too many bodies simultaneously. You can adjust the size of memory allocation to address this issue. Read more about `size/njmax` and `size/nstack` in the `XML Reference`. (Reported by Yongpeng Jiang)
 
 ### Inconveniences (Limitations)
 
-* Mujoco is not well suited for visualization (much worse than RViz). You can only use built-in types for visualization (i.e., contact points/forces, joints, frames and so on) and specify the hyper-parameters like sizes in the xml. You can not visualize anything not included in the xml (which you can visualize from topics in ROS ar run-time). (Reported by Yongpeng Jiang)
+* Mujoco is not well suited for visualization (much worse than RViz). You can only use built-in types for visualization (i.e., contact points/forces, joints, frames and so on) and specify the hyper-parameters like sizes in the xml. You can not visualize anything not included in the xml (which you can visualize from topics in ROS at run-time). (Reported by Yongpeng Jiang)
 
 ## Related Libraries
 
