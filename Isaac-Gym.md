@@ -3,6 +3,7 @@ This page contains
 * issues/problems we met (and solutions).
 
 ## Installation
+> Note: Due to its deprecated status, Isaac Gym is incompatible with RTX50 series GPU. For a guide on bypassing this, visit the lab wiki:[Using Isaac Gym with RTX50 Series GPU](https://thu-irml.feishu.cn/wiki/IAGYwKLS5imUD3kTa9nchk9Jnpc)
 Download: https://developer.nvidia.com/isaac-gym
 
 ### Trouble shooting:
