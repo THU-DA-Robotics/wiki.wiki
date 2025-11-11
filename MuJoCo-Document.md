@@ -15,6 +15,10 @@ This page contains
 ### Change the position of a site
 Set ```model.site_pos``` instead of ```mjData.site_xpos```. ```mjData``` is all about non persistent stuff and gets overwritten at every ```mj_step```. [Ref](https://github.com/google-deepmind/mujoco/issues/709)
 
+## XML
+### Collision Detection
+The adjacent bodies will not be involved in collision detection by default, except for the first body. Therefore, take care of the proper setting of the `excluded contacts` of the first body.
+
 ## Viewer
 
 ### Adjust the view angle of the viewer's camera
