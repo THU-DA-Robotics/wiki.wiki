@@ -17,7 +17,7 @@ Set ```model.site_pos``` instead of ```mjData.site_xpos```. ```mjData``` is all 
 
 ## XML
 ### Collision Detection
-The adjacent bodies will not be involved in collision detection by default, except for the first body. Therefore, take care of the proper setting of the `excluded contacts` of the first body.
+**Collision of the first body**: The adjacent bodies will not be involved in collision detection by default, except for the first body. Therefore, take care of the proper setting of the `excluded contacts` of the first body.
 
 ## Viewer
 
